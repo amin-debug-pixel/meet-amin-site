@@ -74,7 +74,7 @@ section{scroll-margin-top:0}
 
 /* budget table */
 .scroll{overflow-x:auto;margin-top:clamp(28px,4vw,48px)}
-.budget{width:100%;min-width:720px;border-collapse:collapse;font-size:18px}
+.budget{width:100%;min-width:560px;border-collapse:collapse;font-size:18px}
 .budget th{font-weight:600;font-size:14px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);text-align:right;padding:0 0 12px 24px;border-bottom:2px solid var(--ink);white-space:nowrap}
 .budget td{padding:16px 0 16px 24px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
 .budget th:first-child,.budget td:first-child{text-align:left;padding-left:0;white-space:normal;font-weight:400}
@@ -88,14 +88,14 @@ section{scroll-margin-top:0}
 
 /* five verbs */
 .verbs{margin-top:clamp(32px,5vw,64px);border-top:2px solid var(--ink)}
-.verbs li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,1.5fr) minmax(0,1fr);gap:8px 28px;align-items:baseline;padding:clamp(16px,2.2vw,28px) 0;border-bottom:1px solid var(--line)}
+.verbs li{display:grid;grid-template-columns:44px minmax(0,1fr) minmax(0,2fr);gap:8px 28px;align-items:baseline;padding:clamp(16px,2.2vw,28px) 0;border-bottom:1px solid var(--line)}
 .verbs .n{font-family:var(--mono);font-size:14px;color:var(--blue)}
 .verbs .v{font-weight:600;font-size:clamp(30px,4.4vw,60px);line-height:1;letter-spacing:-.03em}
 .verbs .v[lang=ar]{text-align:right;line-height:1.3}
 .verbs p{max-width:44ch}
 @media (max-width:860px){
-  .verbs li{grid-template-columns:32px minmax(0,1fr) minmax(0,1fr)}
-  .verbs p{grid-column:2 / -1;grid-row:2}
+  .verbs li{grid-template-columns:32px minmax(0,1fr)}
+  .verbs p{grid-column:2}
 }
 
 /* one invoice */
@@ -129,9 +129,9 @@ section{scroll-margin-top:0}
 .rows .o{font-size:14px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);text-align:right}
 .rows .o.held{color:#C2410C}
 @media (max-width:860px){.rows li{grid-template-columns:minmax(0,1fr) auto}.rows .d{grid-column:1 / -1;grid-row:2}.rows .o{grid-column:1 / -1;text-align:left}}
-.report{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 64px;padding:clamp(22px,3.4vw,48px);background:var(--tint)}
+.report{margin-top:clamp(36px,5vw,64px);display:grid;grid-template-columns:minmax(0,1fr);gap:24px 64px;padding:clamp(22px,3.4vw,48px);background:var(--tint)}
 .report h3{grid-column:1 / -1;font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--blue)}
-.report p{font-size:clamp(19px,1.7vw,23px);line-height:1.45}
+.report p{font-size:clamp(19px,1.7vw,23px);line-height:1.45;max-width:60ch}
 .report p[lang=ar]{line-height:1.8}
 
 @media (max-width:760px){.report{grid-template-columns:minmax(0,1fr)}}
@@ -171,7 +171,6 @@ footer p{max-width:60ch;color:#D9E0FF}
         <a class="go" href="mailto:hello@meet-amin.com?subject=Amin%20walkthrough">Book a walkthrough</a>
         <p class="mailline">or email <a href="mailto:hello@meet-amin.com">hello@meet-amin.com</a></p>
       </div>
-      <p lang="ar">أمين يوضّح للملّاك أين ذهب كل درهم من رسوم الخدمات.</p>
     </div>
   </div>
 </header>
@@ -187,17 +186,17 @@ footer p{max-width:60ch;color:#D9E0FF}
 </div>
 
 <section class="wrap band" id="report">
-  <h2 class="head pair"><span>Every line explained</span><span lang="ar">كل بند موضّح</span></h2>
+  <h2 class="head pair"><span>Every line explained</span></h2>
   <p class="lede">Amin is an AI agent for the finance and community managers who run Dubai owners associations. Each month it writes a report that sets every budget line against what was spent, says why a line is over, and points to the document behind each figure. It is made for the questions an owners committee asks, and as a record to bring to budget approval.</p>
   <div class="scroll">
     <table class="budget num">
-      <thead><tr><th>Budget line</th><th lang="ar">البند</th><th>Budget to date</th><th>Actual to date</th><th>Variance</th></tr></thead>
+      <thead><tr><th>Budget line</th><th>Budget to date</th><th>Actual to date</th><th>Variance</th></tr></thead>
       <tbody>
-        <tr><td>District cooling</td><td lang="ar">تبريد المناطق</td><td>2,610,208</td><td>2,693,886</td><td>+3.2%</td></tr>
-        <tr><td>Security</td><td lang="ar">الأمن</td><td>480,480</td><td>464,400</td><td>-3.3%</td></tr>
-        <tr><td>Electricity and water, common areas</td><td lang="ar">الكهرباء والمياه (المناطق المشتركة)</td><td>427,863</td><td>423,782</td><td>-1.0%</td></tr>
-        <tr><td>Cleaning</td><td lang="ar">التنظيف</td><td>400,400</td><td>423,500</td><td class="over">+5.8%</td></tr>
-        <tr><td>MEP maintenance</td><td lang="ar">صيانة الأنظمة الميكانيكية والكهربائية</td><td>309,920</td><td>367,950</td><td class="over">+18.7%</td></tr>
+        <tr><td>District cooling</td><td>2,610,208</td><td>2,693,886</td><td>+3.2%</td></tr>
+        <tr><td>Security</td><td>480,480</td><td>464,400</td><td>-3.3%</td></tr>
+        <tr><td>Electricity and water, common areas</td><td>427,863</td><td>423,782</td><td>-1.0%</td></tr>
+        <tr><td>Cleaning</td><td>400,400</td><td>423,500</td><td class="over">+5.8%</td></tr>
+        <tr><td>MEP maintenance</td><td>309,920</td><td>367,950</td><td class="over">+18.7%</td></tr>
       </tbody>
     </table>
   </div>
@@ -208,26 +207,25 @@ footer p{max-width:60ch;color:#D9E0FF}
   <div class="report">
     <h3>The summary owners read</h3>
     <p>We checked all 9 invoices for the month against the contracts, work orders, meter logs and the approved budget. Vendors have conceded AED 152,398.18 in writing. Invoices worth AED 104,737.50 remain on hold pending a decision or a reply.</p>
-    <p lang="ar">راجعنا جميع فواتير الشهر وعددها 9 مقابل العقود وأوامر العمل وسجلات العدادات والميزانية المعتمدة. أقرّ المورّدون كتابياً بمبلغ 152,398.18 درهم. ما زالت فواتير بقيمة 104,737.50 درهم موقوفة بانتظار قرار أو رد.</p>
   </div>
   <p class="fine">Five of ten lines from the report for Amin's demo building, in AED, for January to October 2026. The building and its figures are fictional. A comparison with similar buildings from the Dubai Land Department's open register is planned and runs on sample figures today.</p>
 </section>
 
 <section class="wrap band" id="how" style="padding-top:0">
-  <h2 class="head pair"><span>How Amin works</span><span lang="ar">كيف يعمل أمين</span></h2>
+  <h2 class="head pair"><span>How Amin works</span></h2>
   <p class="lede">Behind the report is a month of checking. Amin starts when the invoices arrive and wakes again when a vendor replies or a follow-up falls due.</p>
   <ol class="verbs">
-    <li><span class="n">01</span><span class="v">Reads</span><p>Every invoice goes into the books with the printed text behind each figure.</p><span class="v" lang="ar">يقرأ</span></li>
-    <li><span class="n">02</span><span class="v">Tests</span><p>Against the contract, signed work orders, plant meter logs, the year's history and the RERA-approved budget.</p><span class="v" lang="ar">يتحقّق</span></li>
-    <li><span class="n">03</span><span class="v">Holds</span><p>A wrong invoice is put on hold before anyone pays it.</p><span class="v" lang="ar">يوقف</span></li>
-    <li><span class="n">04</span><span class="v">Writes</span><p>Amin emails the vendor for a credit note, a corrected invoice or the signed work order, and chases until there is an answer.</p><span class="v" lang="ar">يراسل</span></li>
-    <li><span class="n">05</span><span class="v">Reports</span><p>The Committee gets the decisions that are theirs. Owners get the month explained line by line, in English and Arabic.</p><span class="v" lang="ar">يبلّغ</span></li>
+    <li><span class="n">01</span><span class="v">Reads</span><p>Every invoice goes into the books with the printed text behind each figure.</p></li>
+    <li><span class="n">02</span><span class="v">Tests</span><p>Against the contract, signed work orders, plant meter logs, the year's history and the RERA-approved budget.</p></li>
+    <li><span class="n">03</span><span class="v">Holds</span><p>A wrong invoice is put on hold before anyone pays it.</p></li>
+    <li><span class="n">04</span><span class="v">Writes</span><p>Amin emails the vendor for a credit note, a corrected invoice or the signed work order, and chases until there is an answer.</p></li>
+    <li><span class="n">05</span><span class="v">Reports</span><p>The Committee gets the decisions that are theirs. Owners get the month explained line by line, in English and Arabic.</p></li>
   </ol>
 </section>
 
 <section class="tint band" id="invoice">
   <div class="wrap">
-    <h2 class="head pair"><span>Checked before it is paid</span><span lang="ar">مراجعة قبل الدفع</span></h2>
+    <h2 class="head pair"><span>Checked before it is paid</span></h2>
     <div class="case">
       <div>
         <div class="inv num">
@@ -256,7 +254,7 @@ footer p{max-width:60ch;color:#D9E0FF}
 
 <section class="blue band" id="limits">
   <div class="wrap">
-    <h2 class="head pair"><span>Amin never pays.</span><span lang="ar">أمين لا يدفع أبداً.</span></h2>
+    <h2 class="head pair"><span>Amin never pays.</span></h2>
     <p class="lede">There is no tool that releases money. Amin recommends, and a person decides. These limits are built into the system, so they hold whatever Amin decides.</p>
     <ul class="limits">
       <li><b>Only a person releases a payment.</b> Amin can hold one and recommend what to pay.</li>
@@ -270,7 +268,7 @@ footer p{max-width:60ch;color:#D9E0FF}
 </section>
 
 <section class="wrap band" id="month">
-  <h2 class="head pair"><span>A month with Amin</span><span lang="ar">شهر مع أمين</span></h2>
+  <h2 class="head pair"><span>A month with Amin</span></h2>
   <p class="lede">The report is only as good as the checking behind it. Marina Crest Tower is the demo building: 214 units in Dubai Marina, nine invoices for October 2026, five problems planted on purpose. This is the month Amin is tested on.</p>
   <ul class="rows num">
     <li><b>Cleaning invoiced twice</b><span class="d">Holds the repeat and gets a credit note.</span><span class="aed">AED 40,425</span><span class="o">Recovered</span></li>
@@ -285,7 +283,7 @@ footer p{max-width:60ch;color:#D9E0FF}
 </section>
 
 <section class="wrap band" id="questions" style="padding-top:0">
-  <h2 class="head pair"><span>Questions</span><span lang="ar">أسئلة</span></h2>
+  <h2 class="head pair"><span>Questions</span></h2>
   <dl class="faq">
     <div><dt>Is Amin a person?</dt><dd>No. Amin is an AI agent, software that does the monthly checking and reporting. Your Association Manager and Owners Committee stay responsible for every payment.</dd></div>
     <div><dt>What does the name mean?</dt><dd>In Arabic, amin means trustworthy. It is also the word used for a treasurer.</dd></div>
