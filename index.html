@@ -3,6 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1B3FE0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231B3FE0'/%3E%3Cpath d='M32 14 16 50h8l3-7h10l3 7h8L32 14Zm0 14 3 9h-6l3-9Z' fill='%23fff'/%3E%3C/svg%3E">
 <title>Meet Amin</title>
 <meta name="description" content="Amin is an AI agent that shows owners where every dirham of their service charge went. Monthly reports for Dubai owners associations.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -136,6 +138,35 @@ section{scroll-margin-top:0}
 
 @media (max-width:760px){.report{grid-template-columns:minmax(0,1fr)}}
 
+/* phones */
+.inv div > span:last-child{white-space:nowrap;text-align:right}
+@media (max-width:640px){
+  body{font-size:17px}
+  .bar{padding-top:18px;gap:6px}
+  .bar nav{flex-wrap:nowrap;overflow-x:auto;gap:0 22px;margin:0 calc(var(--gutter) * -1);padding:0 var(--gutter);width:calc(100% + var(--gutter) * 2);scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .bar nav::-webkit-scrollbar{display:none}
+  .bar nav a{white-space:nowrap;padding:12px 0;flex:none}
+  .name{font-size:17.5vw;margin-top:18px;flex-wrap:nowrap;gap:0 12px}
+  .go{display:block;text-align:center;padding:17px 24px}
+  .two p.mailline{text-align:center}
+  .two p.mailline a{display:inline-block;padding:10px 0}
+  .facts{gap:18px;padding-top:28px;padding-bottom:28px}
+  .scroll{overflow-x:visible}
+  .budget{min-width:0;font-size:17px}
+  .budget thead{display:none}
+  .budget tr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 12px;padding:14px 0;border-bottom:1px solid var(--line)}
+  .budget tbody tr:first-child{border-top:2px solid var(--ink)}
+  .budget td{border:0;padding:0;text-align:left;white-space:nowrap}
+  .budget td:first-child{grid-column:1 / -1;font-weight:600;padding-bottom:4px}
+  .budget td[data-l]::before{content:attr(data-l);display:block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+  .budget td[data-l="Variance"]{text-align:right}
+  .report{padding:22px 18px}
+  .letter .meta,.answer .meta{font-size:13px}
+  .faq dt{font-size:19px}
+  footer{flex-direction:column;gap:10px}
+  footer a{padding:6px 0}
+}
+
 /* questions */
 .faq{margin-top:clamp(28px,4vw,48px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 64px;border-top:2px solid var(--ink)}
 .faq div{padding:22px 0;border-bottom:1px solid var(--line)}
@@ -192,11 +223,11 @@ footer p{max-width:60ch;color:#D9E0FF}
     <table class="budget num">
       <thead><tr><th>Budget line</th><th>Budget to date</th><th>Actual to date</th><th>Variance</th></tr></thead>
       <tbody>
-        <tr><td>District cooling</td><td>2,610,208</td><td>2,693,886</td><td>+3.2%</td></tr>
-        <tr><td>Security</td><td>480,480</td><td>464,400</td><td>-3.3%</td></tr>
-        <tr><td>Electricity and water, common areas</td><td>427,863</td><td>423,782</td><td>-1.0%</td></tr>
-        <tr><td>Cleaning</td><td>400,400</td><td>423,500</td><td class="over">+5.8%</td></tr>
-        <tr><td>MEP maintenance</td><td>309,920</td><td>367,950</td><td class="over">+18.7%</td></tr>
+        <tr><td>District cooling</td><td data-l="Budget">2,610,208</td><td data-l="Actual">2,693,886</td><td data-l="Variance">+3.2%</td></tr>
+        <tr><td>Security</td><td data-l="Budget">480,480</td><td data-l="Actual">464,400</td><td data-l="Variance">-3.3%</td></tr>
+        <tr><td>Electricity and water, common areas</td><td data-l="Budget">427,863</td><td data-l="Actual">423,782</td><td data-l="Variance">-1.0%</td></tr>
+        <tr><td>Cleaning</td><td data-l="Budget">400,400</td><td data-l="Actual">423,500</td><td data-l="Variance" class="over">+5.8%</td></tr>
+        <tr><td>MEP maintenance</td><td data-l="Budget">309,920</td><td data-l="Actual">367,950</td><td data-l="Variance" class="over">+18.7%</td></tr>
       </tbody>
     </table>
   </div>
@@ -233,7 +264,7 @@ footer p{max-width:60ch;color:#D9E0FF}
           <div><span>Invoice No</span><span>SFC-202610-0082</span></div>
           <div><span>Period</span><span>October 2026</span></div>
           <div><span>Total Amount Due</span><span>AED 40,425.00</span></div>
-          <div><span>Same period and amount as</span><span>SFC-202610-0075</span></div>
+          <div><span>Repeats invoice</span><span>SFC-202610-0075</span></div>
         </div>
         <span class="status">Held 12 Nov</span>
       </div>
